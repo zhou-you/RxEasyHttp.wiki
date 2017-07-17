@@ -1,1 +1,1 @@
-## Waiting for life is waiting for death. 与其在等待中枯萎，不如在行动中绽放。
+#### Waiting for life is waiting for death. 与其在等待中枯萎，不如在行动中绽放。
