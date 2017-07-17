@@ -34,3 +34,29 @@
 - 返回结果和异常统一处理
 - 结合RxJava，线程智能控制
 
+## 用法介绍
+目前只支持主流开发工具AndtoidStudio的使用，没有提供Eclipse使用方式.
+本项目Demo的网络请求的服务器地址为了安全，把url去掉了，但是Demo程序中的示例都是ok的
+#### 点击下载Demo体验  [RxEasyHttp-Demo](https://github.com/zhou-you/RxEasyHttp/blob/master/RxEasyHttp-Demo.apk?raw=true)
+#### build.gradle设置
+```
+dependencies {
+ compile 'com.zhouyou:rxeasyhttp:1.1.1'
+}
+```
+想查看所有版本，请点击下面地址。
+
+Latest release: [https://jcenter.bintray.com/com/zhouyou/rxeasyhttp/](https://jcenter.bintray.com/com/zhouyou/rxeasyhttp/)
+## 权限说明
+如果使用本库实现文件下载到SD卡、或者配置了缓存数据到SD卡，你必须要考虑到Android6.0及以上系统的运行时权限，给大家推荐两个权限库：
+
+[AndPermission](https://github.com/yanzhenjie/AndPermission)  
+[RxPermissions](https://github.com/tbruyelle/RxPermissions) 
+
+因为要请求网络、从SD卡读写缓存、下载文件到SD卡等等，所以需要在manifest.xml中配置以下几个权限，如果你已经配置过了这些权限，请不要重复配置：
+```
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+```
