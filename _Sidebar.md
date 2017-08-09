@@ -35,7 +35,7 @@
 - [POST请求上传Stringjsonobjectbodybyte](https://github.com/zhou-you/RxEasyHttp/wiki/request#post%E8%AF%B7%E6%B1%82%E4%B8%8A%E4%BC%A0stringjsonobjectbodybyte)
 - [上传图片或者文件](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E4%B8%8A%E4%BC%A0%E5%9B%BE%E7%89%87%E6%88%96%E8%80%85%E6%96%87%E4%BB%B6)
 - [取消请求](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E5%8F%96%E6%B6%88%E8%AF%B7%E6%B1%82)
-- - [通过Subscription取消](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E9%80%9A%E8%BF%87subscription%E5%8F%96%E6%B6%88)
+- - [通过Disposable取消](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E9%80%9A%E8%BF%87subscription%E5%8F%96%E6%B6%88)
 - - [通过dialog取消](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E9%80%9A%E8%BF%87dialog%E5%8F%96%E6%B6%88)
 - [同步请求](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E5%90%8C%E6%AD%A5%E8%AF%B7%E6%B1%82)
 - [请求回调CallBack支持的类型](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E8%AF%B7%E6%B1%82%E5%9B%9E%E8%B0%83callback%E6%94%AF%E6%8C%81%E7%9A%84%E7%B1%BB%E5%9E%8B)
