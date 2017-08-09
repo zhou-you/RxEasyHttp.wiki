@@ -26,7 +26,7 @@
 - [普通网络请求](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E6%99%AE%E9%80%9A%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82)
 - - [`execute(CallBack callBack)`](https://github.com/zhou-you/RxEasyHttp/wiki/request#executecallback-callback)
 - - [`execute(Class clazz)`和`execute(Type type)`](https://github.com/zhou-you/RxEasyHttp/wiki/request#executeclass-clazz%E5%92%8Cexecutetype-type)
-- [请求返回Subscription](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E8%AF%B7%E6%B1%82%E8%BF%94%E5%9B%9Esubscription)
+- [请求返回Disposable](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E8%AF%B7%E6%B1%82%E8%BF%94%E5%9B%9EDisposable)
 - [带有进度框的请求](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E5%B8%A6%E6%9C%89%E8%BF%9B%E5%BA%A6%E6%A1%86%E7%9A%84%E8%AF%B7%E6%B1%82)
 - - [ProgressDialogCallBack](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E6%96%B9%E5%BC%8F%E4%B8%80progressdialogcallback)
 - - [ProgressSubscriber](https://github.com/zhou-you/RxEasyHttp/wiki/request#%E6%96%B9%E5%BC%8F%E4%BA%8Cprogresssubscriber)
