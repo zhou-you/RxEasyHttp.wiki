@@ -174,10 +174,10 @@ EasyHttp.get(url)
                     }
                 });
 ```
-### 请求返回Subscription
-网络请求会返回Subscription对象，方便取消网络请求
+### 请求返回
+网络请求会返回Disposable对象，方便取消网络请求
 ```
-Subscription subscription = EasyHttp.get("/v1/app/chairdressing/skinAnalyzePower/skinTestResult")
+Disposable disposable = EasyHttp.get("/v1/app/chairdressing/skinAnalyzePower/skinTestResult")
                 .params("param1", "paramValue1")
                 .execute(new SimpleCallBack<SkinTestResult>() {
                     @Override
@@ -192,7 +192,7 @@ Subscription subscription = EasyHttp.get("/v1/app/chairdressing/skinAnalyzePower
                 });
 
         //在需要取消网络请求的地方调用,一般在onDestroy()中
-        //EasyHttp.cancelSubscription(subscription);
+        //EasyHttp.cancelSubscription(disposable);
 ```
 ### 带有进度框的请求
 带有进度框的请求，可以设置对话框消失是否自动取消网络和自定义对话框功能，具体参数作用请看请求回调讲解
@@ -325,7 +325,7 @@ Observable<SkinTestResult> observable = EasyHttp.get(url)
 `.upJson(jsonObject.toString())//上传json`
 - `.upBytes(new byte[]{})//上传byte[]`
 - `.requestBody(body)//上传自定义RequestBody`
-- `.upObject(object)//上传对象object`
+- `.upObject(object)//上传对象object`  如果是body的方式提交object，必须要设置`addConverterFactory(GsonConverterFactory.create())`
 
 *注：upString、upJson、requestBody、upBytes、upObject五个方法不能同时使用，当前只能选用一个*
 
@@ -426,10 +426,10 @@ final UIProgressResponseCallBack listener = new UIProgressResponseCallBack() {
                 });
 ```
 ### 取消请求
-#### 通过Subscription取消
-每个请求前都会返回一个Subscription，取消订阅就可以取消网络请求，如果是带有进度框的网络请求，则不需要手动取消网络请求，会自动取消。
+#### 通过Disposable取消
+每个请求前都会返回一个Disposable，取消订阅就可以取消网络请求，如果是带有进度框的网络请求，则不需要手动取消网络请求，会自动取消。
 ```
- Subscription mSubscription = EasyHttp.get(url).execute(callback);
+ Disposable mSubscription = EasyHttp.get(url).execute(callback);
   ...
   @Override
     protected void onDestroy() {
@@ -530,6 +530,7 @@ cookieManger.remove(httpUrl,cookie);
 CookieManger cookieManger = EasyHttp.getCookieJar();
 cookieManger.removeAll();
 ```
+
 ### 自定义call()请求
 提供了用户自定义ApiService的接口，您只需调用call方法即可.
 示例：
@@ -548,7 +549,7 @@ final CustomRequest request = EasyHttp.custom()
         LoginService mLoginService = request.create(LoginService.class);
         LoginService mLoginService = request.create(LoginService.class);
         Observable<ApiResult<AuthModel>> observable = request.call(mLoginService.login("v1/account/login", request.getParams().urlParamsMap));
-        Subscription subscription = observable.subscribe(new Action1<ApiResult<AuthModel>>() {
+        Disposable subscription = observable.subscribe(new Action1<ApiResult<AuthModel>>() {
             @Override
             public void call(ApiResult<AuthModel> result) {
                 //请求成功
