@@ -42,7 +42,7 @@
 完整参数GET示例：
 ```
 EasyHttp.get("/v1/app/chairdressing/skinAnalyzePower/skinTestResult")
-                .baseUrl("http://www.xxxx.com")//设置url
+                 .setBaseUrl(Url)//设置全局URL  url只能是域名 或者域名+端口号 
                 .writeTimeOut(30*1000)//局部写超时30s,单位毫秒
                 .readTimeOut(30*1000)//局部读超时30s,单位毫秒
                 .connectTimeout(30*1000)//局部连接超时30s,单位毫秒
